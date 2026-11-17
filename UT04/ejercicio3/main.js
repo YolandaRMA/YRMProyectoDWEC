@@ -1,7 +1,6 @@
 /*
-Obtén todos los li de #tareas con querySelectorAll(). 
-Recorre la colección y muestra sus textos numerados desde 1, 
-sin cambiar la página.
+Obtén los enlaces de #recursos y construye un array con sus textos, 
+eliminando los espacios sobrantes mediante trim()
 */
 const LISTADO_LI_DOM = document.querySelector("#tareas");
 const LISTA=LISTADO_LI_DOM.querySelectorAll("li");
@@ -13,8 +12,8 @@ LISTA.forEach((li) => {
 });
 
 /*
-Cuenta los elementos urgentes mediante otra consulta. Busca después 
-los que tengan la clase finalizada y recorre el resultado.
+Filtra los textos que contengan «guía» sin distinguir mayúsculas y 
+minúsculas. Muestra el array completo y el filtrado
 */
 
 const LISTADO_URGENTE=LISTADO_LI_DOM.querySelectorAll(".urgente");
@@ -24,9 +23,7 @@ LISTADO_URGENTE.forEach((li) => {
    
     console.log(li.textContent);
 });
-
+ console.log("tareas urgentes: "+LISTADO_URGENTE.lengt);
 /*
-Comprobación: hay 4 tareas y 2 urgentes. 
-La última consulta devuelve una lista de longitud 0 y 
-su recorrido no produce errores.
+Comprobación: el primer array contiene 4 cadenas y el segundo contiene 2. La página debe conservar su contenido.
 */
