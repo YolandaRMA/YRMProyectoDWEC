@@ -19,16 +19,18 @@ const RESOUCES = {
   "/main.js": ["main.js", "text/javascript"]
 };
 
-
-const SERVER = http.createServer(async (req, res) => {
+//crea levanta servidor
+//func asincrona
+//url de la peticion normalmente es url de la pagina + algo que venga despues
+const SERVER = http.createServer(async (req, res) => { //rec peticion cliente,res respuesta que manda el servidor
 const RUTE = req.url.split("?")[0];
-  if (RUTE=== "/inventary" && req.method === "GET") {
-    return resJSON(res, INVENTARY);
+  if (RUTE=== "/inventary" && req.method === "GET") {//get pide que devuelva un archivo,post que cree un archivo
+    return resJSON(res, INVENTARY); 
   }
   if (RUTE === "/inventary" && req.method === "POST") {
     try {
       
-      return resJSON(res, await añadirPiedra());
+      return resJSON(res, await añadirPiedra());//en el caso de escribir
     } catch {
       res.statusCode = 500;
       return res.end("No se pudo guardar el inventario");
