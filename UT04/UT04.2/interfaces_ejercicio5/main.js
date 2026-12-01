@@ -64,7 +64,7 @@ function renderizarCursos(listaCursos) {
 // Renderiza el catálogo completo inicialmente
 renderizarCursos(cursos);
 
-// Filtra los cursos que tienen plazas disponibles y los renderiza
+// Filtra los cursos que tienen plazas disponibles y los renderiza.
 const cursosConPlazas = cursos.filter((curso) => curso.plazas > 0);
 renderizarCursos(cursosConPlazas);
 console.log("Fichas con plazas:", document.querySelectorAll(".curso").length);
