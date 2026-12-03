@@ -1,0 +1,62 @@
+const helpButton = document.querySelector("#show-help");
+const help = document.querySelector("#help");
+function toggleHelp() {
+help.hidden = !help.hidden;
+helpButton.setAttribute("aria-expanded", !help.hidden);
+}
+helpButton.addEventListener("click", toggleHelp);
+
+
+
+function logEvent(event) {
+console.log(event.type); // click
+}
+helpButton.addEventListener("click", logEvent);
+// Para retirarla más tarde:
+// helpButton.removeEventListener("click", logEvent);
+
+
+
+const input = document.querySelector("#task-input");
+const counter = document.querySelector("#counter");
+function updateCounter() {
+    if(input.value.trim()!=""){
+     counter.textContent = "Longitud: " + input.value.length;   
+    }
+    else{
+
+counter.textContent = "Longitud: 0" ;
+//desactivar boton cuando este vacio o espacios en blanco
+const addButton = form.querySelector('[type="submit"]');
+addButton.disabled;
+
+}}
+
+/*
+contador sin trim
+const input = document.querySelector("#task-input");
+const counter = document.querySelector("#counter");
+function updateCounter() {
+counter.textContent = "Longitud: " + input.value.length;
+}*/
+input.addEventListener("input", updateCounter);
+updateCounter();
+
+const form = document.querySelector("#task-form");
+form.addEventListener("submit", (event) => {
+event.preventDefault();
+const text = input.value.trim();
+if (text === "") return;
+insertTask(text);
+input.value = "";
+updateCounter();
+});
+
+
+
+const list = document.querySelector("#tasks");
+function insertTask(text) {
+const task = document.createElement("li");
+task.textContent = text;
+list.append(task);
+}
