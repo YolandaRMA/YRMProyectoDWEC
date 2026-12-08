@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inventario de Minecraft</title>
+        <link rel="stylesheet" href="CSS/style.css">
+        <script src="JS/script.js" defer></script>
+    </head>
+
+    <body>
+
+        <header>
+            <h1>Inventario de Minecraft</h1>
+            <button id="abrirDialog" type="button">Añadir al inventario</button>
+        </header>
+        <main>
+            <section>
+                <h2>Barra de accesos rápidos</h2>
+                <div id="barraAccesos"></div>
+            </section>
+            <section>
+                <h2>Inventario principal</h2>
+                <div id="inventario"></div>
+            </section>
+            <!-- para cantidades añadidas y las unidades que no han cabido -->
+            <p id="mensajeInventario" role="status"></p>
+        </main>
+        <!-- dos form,uno recoge nombre y busca objeto,segundo recoge datos para añadir,controlados por hiden -->
+        <dialog id="dialogAnadir" aria-labelledby="tituloDialog">
+            <h2 id="tituloDialog">Añadir al inventario</h2>
+            <!-- Primer paso: se solicita el nombre del objeto. -->
+            <form id="formularioAnadir">
+                <label for="nombreObjeto">Nombre del objeto</label>
+                <input id="nombreObjeto" name="nombreObjeto" type="text" required autofocus>
+                <button id="cancelarDialog" type="button">Cancelar</button>
+                <button type="submit">Continuar</button>
+            </form>
+
+            <!-- Segundo paso: se solicitan los datos necesarios. -->
+            <form id="formularioDatos" hidden>
+                <p id="nombreSeleccionado"></p>
+                <!-- Campos que solo se muestran si el objeto es nuevo. -->
+                <div id="datosObjetoNuevo">
+                    <label for="descripcionObjeto">Descripción</label>
+                    <textarea id="descripcionObjeto" name="descripcionObjeto"></textarea>
+                    <label for="maxStackObjeto">Máximo de unidades por stack</label>
+                    <input id="maxStackObjeto" name="maxStackObjeto" type="number" min="1" step="1">
+                </div>
+                <label for="cantidadObjeto">Cantidad a añadir</label>
+                <input id="cantidadObjeto" name="cantidadObjeto" type="number" min="1" step="1" required>
+                <button id="cancelarDatos" type="button">Cancelar</button>
+                <button type="submit">Añadir</button>
+            </form>
+        </dialog>
+    </body>
+</html>

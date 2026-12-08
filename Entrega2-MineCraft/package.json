@@ -1,0 +1,14 @@
+{
+    "type": "module",
+    "private": true,
+    "name": "entrega2-minecraft",
+    "version": "1.0.0",
+    "description": "Inventario de Minecraft con DOM",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "keywords": [],
+    "author": "Yolanda Rodríguez Moreno",
+    "license": "ISC"
+}

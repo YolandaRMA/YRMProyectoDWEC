@@ -1,0 +1,71 @@
+[
+  [
+    {
+      "nombre": "Piedra",
+      "descripcion": "Arma de piedra",
+      "cantidad": 60,
+      "maxStack": 64
+    },
+    {
+      "nombre": "Antorcha",
+      "descripcion": "Utensilio para alumbrar",
+      "cantidad": 20,
+      "maxStack": 64
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    {
+      "nombre": "Manzana",
+      "descripcion": "Alimento",
+      "cantidad": 10,
+      "maxStack": 64
+    },
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    null,
+    null,
+    {
+      "nombre": "Espada de diamante",
+      "descripcion": "Arma",
+      "cantidad": 1,
+      "maxStack": 1
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  [
+    null,
+    null,
+    {
+      "nombre": "Pico de hierro",
+      "descripcion": "Herramienta",
+      "cantidad": 1,
+      "maxStack": 1
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+]

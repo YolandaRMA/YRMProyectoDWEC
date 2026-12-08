@@ -1,0 +1,43 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef3ec;
+    color: #18281a;
+}
+header {
+    text-align: center;
+}
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+#barraAccesos,#inventario {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+}
+.casilla {
+    aspect-ratio: 1 / 1;
+    border: 1px solid #808080;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+#barraAccesos .casilla {
+    border: 2px solid #658354;
+}
+.ocupada {
+    background-color: #dce8d5;
+}
+section {
+    margin-bottom: 25px;
+}
