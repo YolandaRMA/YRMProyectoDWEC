@@ -1,7 +1,7 @@
 {
     "type": "module",
     "private": true,
-    "name": "entrega2-minecraft",
+    "name": "Entrega2-MineCraft",
     "version": "1.0.0",
     "description": "Inventario de Minecraft con DOM",
     "main": "app.js",

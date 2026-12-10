@@ -9,10 +9,15 @@
     {
       "nombre": "Antorcha",
       "descripcion": "Utensilio para alumbrar",
-      "cantidad": 20,
+      "cantidad": 64,
       "maxStack": 64
     },
-    null,
+    {
+      "nombre": "Antorcha",
+      "descripcion": "Utensilio para alumbrar",
+      "cantidad": 6,
+      "maxStack": 64
+    },
     null,
     null,
     null,
