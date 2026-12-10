@@ -41,3 +41,29 @@ main {
 section {
     margin-bottom: 25px;
 }
+.ocupada {
+    cursor: pointer;
+}
+
+.ocupada:hover {
+    background-color: #cbdcc3;
+}
+
+.casilla.seleccionada {
+    background-color: #b8d2b0;
+    outline: 2px solid #32624d;
+    outline-offset: -2px;
+}
+
+#abrirDialogEliminar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#formularioEliminar button[type="submit"] {
+    background-color: #a94b45;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+}

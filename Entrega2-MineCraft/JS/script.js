@@ -53,20 +53,28 @@ const botonCancelar = document.querySelector("#cancelarDialog");
 // Se seleccionan los formularios del dialog.
 const formularioAnadir = document.querySelector("#formularioAnadir");
 const formularioDatos = document.querySelector("#formularioDatos");
-
-//campos de los formularios.
+//campos de los formularios
 const nombreObjeto = document.querySelector("#nombreObjeto");
 const nombreSeleccionado = document.querySelector("#nombreSeleccionado");
 const descripcionObjeto = document.querySelector("#descripcionObjeto");
 const maxStackObjeto = document.querySelector("#maxStackObjeto");
 const cantidadObjeto = document.querySelector("#cantidadObjeto");
-//contenedor de los campos de un objeto nuevo.
+//contenedor de los campos de un objeto nuevo
 const datosObjetoNuevo = document.querySelector("#datosObjetoNuevo");
 //botón para cancelar el segundo formulario.
 const botonCancelarDatos = document.querySelector("#cancelarDatos");
 //elemento en el que se muestra el resultado de las operaciones.
 const mensajeInventario = document.querySelector("#mensajeInventario");
+//elementos para eliminar unidades
+const botonAbrirEliminar = document.querySelector("#abrirDialogEliminar");
+const dialogEliminar = document.querySelector("#dialogEliminar");
+const formularioEliminar = document.querySelector("#formularioEliminar");
+const informacionObjetoEliminar = document.querySelector("#informacionObjetoEliminar");
+const cantidadEliminar = document.querySelector("#cantidadEliminar");
+const botonCancelarEliminar = document.querySelector("#cancelarEliminar");
 
+// Se almacenan las coordenadas de la casilla seleccionada.
+let casillaSeleccionada = null;
 
 /*
 Se realiza una petición GET al servidor para recuperar los datos del inventario almacenados eninv.json.
@@ -136,37 +144,27 @@ guardando fila, columna y e item.
 */
 function buscarItemPorNombre(nombreBuscado) {
     let posicionesEncontradas = [];
-
     //minúsculas para comparar 
     nombreBuscado = nombreBuscado.trim().toLowerCase();
-
     for (let fila = 0; fila < inventario.length; fila++) {
         for (let columna = 0; columna < inventario[fila].length; columna++) {
-
             let item = inventario[fila][columna];
-
             // Comprueba hueco no este vacio ycoincida el nombre.
             if (item != null && item.nombre.toLowerCase() == nombreBuscado) {
                 posicionesEncontradas.push({ 
             //push añade un elemento al final de un array
-                    fila: fila,
-                    columna: columna,
-                    item: item
+                    fila: fila, columna: columna, item: item
                 });
             }
         }
     }
-
     return posicionesEncontradas;
 }
-
 
 //calcula cuántas unidades caben enstack y resta cantidad actual al máximo permitido.
 function cantidadHastaElMaximo(item) {
     return item.maxStack - item.cantidad;
 }
-
-
 /*
  Busca hueco vacío y guarda parte de las unidades que todavía quedan por añadir.
 devuelve las unidades que no ha podido guardar.
@@ -177,21 +175,13 @@ function añadirCantidadAHuecoVacio(item, cantidadPendiente) {
             //crear stack nuevo si hueco vacio
             if (inventario[fila][columna] == null) {
                 // No guarda más unidades de las que permite el stack.
-                let cantidadAIntroducir = Math.min(
-                    cantidadPendiente,
-                    item.maxStack
+                let cantidadAIntroducir = Math.min( cantidadPendiente,  item.maxStack
                 );
                 //Crea un nuevo Item con los datos del objeto añadiendo.
-                inventario[fila][columna] = new Item(
-                    item.nombre,
-                    item.descripcion,
-                    cantidadAIntroducir,
-                    item.maxStack
+                inventario[fila][columna] = new Item( item.nombre,item.descripcion, cantidadAIntroducir,item.maxStack
                 );
-
                 // Resta las unidades
                 cantidadPendiente -= cantidadAIntroducir;
-
                 // Si se ha guardado todo, no seguir buscando.
                 if (cantidadPendiente == 0) {
                     return 0;
@@ -199,21 +189,21 @@ function añadirCantidadAHuecoVacio(item, cantidadPendiente) {
             }
         }
     }
-
     // Si no quedan huecos, devuelve unidades sobrantes
     return cantidadPendiente;
 }
-
-
 /*
 Se recorren las filas y columnas del inventario para crearlas 36 casillas mediante el DOM.
-primera fila se añade a la barra de accesos rápidos y las tres restantes al inventario principal*/
+primera fila se añade a la barra de accesos rápidos y las tres restantes al inventario principal
+permite seleccionar las casillas ocupadas para eliminar unidades.*/
 function mostrarInventario() {
-
-    // Se vacían los contenedores para evitar duplicar las casillas
+// Se vacían los contenedores para evitar duplicar las casillas
     // cada vez que se actualiza el inventario.
     barraAccesos.textContent = "";
     contenedorInventario.textContent = "";
+    // Se elimina la selección anterior al actualizar la cuadrícula.
+    casillaSeleccionada = null;
+    botonAbrirEliminar.disabled = true;
     for (let fila = 0; fila < inventario.length; fila++) {
         for (let columna = 0; columna < inventario[fila].length; columna++) {
             let item = inventario[fila][columna];
@@ -221,18 +211,25 @@ function mostrarInventario() {
             let casilla = document.createElement("div");
             // Se asigna una clase para aplicar posteriormente los estilos.
             casilla.classList.add("casilla");
-            // Se guardan las coordenadas de la casilla.dataset saber exactamente 
-            // posición del array corresponde al objeto.
+
+            // Se guardan las coordenadas mediante dataset
+            // para saber posición objeto
             casilla.dataset.fila = fila;
             casilla.dataset.columna = columna;
-            // Si la casilla contiene un objeto, se muestra su información.
+
+            // Si casilla contiene un objeto,muestra su información.
             if (item != null) {
                 casilla.textContent = `${item.nombre} ${item.cantidad}/${item.maxStack}`;
                 casilla.classList.add("ocupada");
+
+                // Se permite seleccionar solo casillas ocupadas.
+                casilla.addEventListener("click", () => {
+                    seleccionarCasilla(casilla);
+                });
             } else {
                 casilla.classList.add("vacia");
             }
-            // La primera fila pertenece a la barra de accesos rápidos.
+            //primera fila pertenece a la barra de accesos
             if (fila == 0) {
                 barraAccesos.append(casilla);
             } else {
@@ -240,6 +237,33 @@ function mostrarInventario() {
             }
         }
     }
+}
+/*
+ Se selecciona una casilla ocupada y se guardan sus coordenadas.
+ casilla: elemento del DOM sobre el que se ha pulsado.
+ */
+function seleccionarCasilla(casilla) {
+    // Se busca si existe una casilla seleccionada anteriormente.
+    let seleccionAnterior = document.querySelector(".seleccionada");
+    // Si existe, se elimina la clase para que solo haya una seleccionada.
+    if (seleccionAnterior != null) {
+        seleccionAnterior.classList.remove("seleccionada");
+    }
+    // Se resalta la nueva casilla seleccionada.
+    casilla.classList.add("seleccionada");
+    // Se recuperan coordenadas almacenadas en dataset.
+    // Se utiliza Number porque dataset devuelve los valores como texto.
+    casillaSeleccionada = {
+        fila: Number(casilla.dataset.fila),
+        columna: Number(casilla.dataset.columna)
+    };
+    // Se recupera el objeto de la posición seleccionada.
+    let item = inventario[casillaSeleccionada.fila][casillaSeleccionada.columna];
+    // Se habilita el botón de eliminación.
+    botonAbrirEliminar.disabled = false;
+    // Se muestra la información de la casilla seleccionada.
+    mensajeInventario.textContent =
+        `Seleccionado: ${item.nombre} ${item.cantidad}/${item.maxStack}`;
 }
 /*
 const mostrarInventario = () => {
@@ -462,49 +486,41 @@ function moverObjeto() {
         alert("No puedes combinar objetos de distinto tipo.");
     }
 }
-
-
-function eliminarObjeto() {
-    let fila = prompt("Introduce la fila del objeto que quieres eliminar (0-3):");
-    if (fila == null || fila.trim() == "") {
-        alert("Operación cancelada.");
-        return;
-    }
-    let columna = prompt("Introduce la columna del objeto que quieres eliminar (0-8):");
-    if (columna == null || columna.trim() == "") {
-        alert("Operación cancelada.");
-        return;
-    }
-    fila = Number(fila);
-    columna = Number(columna);
-    // Compruebo que las coordenadas sean números enteros.
+/*
+ Se elimina una cantidad determinada de unidades de una casilla.
+ fila: posición de la fila en el inventario.
+ columna: posición de la columna en el inventario.
+ cantidad: número de unidades que se quieren eliminar.
+ Devuelve true si se realiza la eliminación o false si los datos no son válidos.
+ */
+function eliminarObjeto(fila, columna, cantidad) {
+    // Se comprueba que las coordenadas sean números enteros.
     if (!Number.isInteger(fila) || !Number.isInteger(columna)) {
-        alert("Las filas y columnas deben ser números enteros.");
-        return;
-    }
-    // Compruebo que la posición esté dentro del inventario.
-    if (
-        fila < 0 || fila >= inventario.length ||
-        columna < 0 || columna >= inventario[0].length
-    ) {
-        alert("La posición indicada no existe.");
-        return;
-    }
+        return false; }
+    // Se comprueba que la posición exista dentro del inventario.
+    if ( fila < 0 || fila >= inventario.length || columna < 0 || columna >= inventario[fila].length) {
+            return false; }
+    // Se recupera el objeto de la casilla seleccionada.
     let item = inventario[fila][columna];
-    // No eliminar de  hueco vacío.
+    // Se comprueba que la casilla no esté vacía.
     if (item == null) {
-        alert("El hueco seleccionado está vacío.");
-        return;
+        return false;
     }
-    //confirmación antes de eliminar el objeto.
-    if (confirm("¿Quieres eliminar " + item.nombre + "?")) {
+    // Se comprueba que la cantidad sea un número entero positivo
+    // y no supere las unidades disponibles.
+    if (!Number.isSafeInteger(cantidad) ||
+        cantidad <= 0 ||
+        cantidad > item.cantidad) {
+        return false;
+    }
+    // Se restan las unidades indicadas.
+    item.cantidad = item.cantidad - cantidad;
+    // Si no quedan unidades, se deja libre la posición.
+    if (item.cantidad == 0) {
         inventario[fila][columna] = null;
-        alert("Objeto eliminado correctamente.");
-    } else {
-        alert("No se ha eliminado el objeto.");
     }
+    return true;
 }
-
 
 /*
  Cuenta los huecos vacíos de todo el inventario y de la barra rápida.
@@ -585,58 +601,8 @@ function obtenerObjetoMasAbundante() {
     }
 }
 
-//----------------------------------------------------------------------------------------
-/*
-// switch para opciones de la aplicacion
-let opcion;
+//----------------------------------------events------------------------------------------------
 
-do {
-    opcion = Number(prompt("1 Mostrar inventario completo.\n" +
-        "2 Mostrar barra accesos rápidos\n" +
-        "3 Buscar objeto\n" +
-        "4 Añadir objeto al inventario\n" +
-        "5Mover objeto\n" +
-        "6 Eliminar objeto\n" +
-        "7 Mostrar huecos libres\n" +
-        "8 Mostrar el objeto más abundante\n" +
-        "0 Salir\n" +
-        "Introduce una opción:"
-    ));
-
-    switch (opcion) {
-        case 1:
-            mostrarInventario();
-            break;
-        case 2:
-            mostrarBarraAccesos();
-            break;
-        case 3:
-            buscarObjeto();
-            break;
-        case 4:
-            anadirObjeto();
-            break;
-        case 5:
-            moverObjeto();
-            break;
-        case 6:
-            eliminarObjeto();
-            break;
-        case 7:
-            contarHuecosLibres();
-            break;
-        case 8:
-            obtenerObjetoMasAbundante();
-            break;
-        case 0:
-            alert("Saliendo del inventario...");
-            break;
-        default:
-            alert("Opción incorreta!");
-    }
-
-} while (opcion !== 0)
-*/
 // Se preparan los formularios antes de abrir el dialog.
 botonAbrir.addEventListener("click", () => {
     // Se eliminan los datos introducidos anteriormente.
@@ -754,6 +720,95 @@ formularioDatos.addEventListener("submit", async (event) => {
 // Se evita cerrar el formulario con Escape durante el guardado.
 dialogAnadir.addEventListener("cancel", (event) => {
     if (botonCancelarDatos.disabled) {
+        event.preventDefault();
+    }
+});
+/*
+ Se recupera la información del objeto seleccionado y se abre
+ el formulario para indicar la cantidad que se quiere eliminar.
+ */
+botonAbrirEliminar.addEventListener("click", () => {
+    //comprueba que exista casilla seleccionada.
+    if (casillaSeleccionada == null) {
+        return;
+    }
+    let fila = casillaSeleccionada.fila;
+    let columna = casillaSeleccionada.columna;
+    let item = inventario[fila][columna];
+    // si casilla ocupada.
+    if (item == null) {
+        return;
+    }
+    // Se eliminan los datos introducidos anteriormente.
+    formularioEliminar.reset();
+    // Se muestra el nombre y  cantidad disponible.
+    informacionObjetoEliminar.textContent =
+        `${item.nombre} · Unidades disponibles: ${item.cantidad}`;
+    //stablece el máximo de unidades que se pueden eliminar.
+    cantidadEliminar.max = item.cantidad;
+    //abre el formulario flotante.
+    dialogEliminar.showModal();
+});
+// Se cierra el formulario sin modificar el inventario.
+botonCancelarEliminar.addEventListener("click", () => {
+    dialogEliminar.close();
+});
+/*
+ Se recoge la cantidad que se quiere eliminar, modifica el inventario,
+ se guardan los cambios en el servidor y se actualiza matriz.
+ */
+formularioEliminar.addEventListener("submit", async (event) => {
+    // Se evita el envío convencional del formulario.
+    event.preventDefault();
+    // Se comprueba que exista una casilla seleccionada.
+    if (casillaSeleccionada == null) {
+        return;
+    }
+    // Se recuperan las coordenadas y la cantidad introducida.
+    let fila = casillaSeleccionada.fila;
+    let columna = casillaSeleccionada.columna;
+    let cantidad = Number(cantidadEliminar.value);
+    let item = inventario[fila][columna];
+    // Se comprueba que la cantidad introducida sea válida.
+    if (item == null || !Number.isSafeInteger(cantidad) || cantidad <= 0 || cantidad > item.cantidad) {
+        alert("La cantidad introducida no es válida.");
+        return;
+    }
+    // Se conserva el nombre antes de modificar el inventario.
+    let nombre = item.nombre;
+    // Se desactivan los botones para evitar varios envíos simultáneos.
+    const botonEliminar = formularioEliminar.querySelector('button[type="submit"]');
+    botonEliminar.disabled = true;
+    botonCancelarEliminar.disabled = true;
+    try {
+        //elimina lunidades de casilla seleccionada
+        if (!eliminarObjeto(fila, columna, cantidad)) {
+            alert("No se pudieron eliminar las unidades.");
+            return;
+        }
+        // Se guardan cambios en servidor.
+        await guardarInventario();
+
+        //cierra el formulario yactualiza
+        dialogEliminar.close();
+        mostrarInventario();  
+        mensajeInventario.textContent =
+            `Se han eliminado ${cantidad} unidades de ${nombre}.`;
+    } catch (error) {
+        // Si falla guardado, se recupera el inventario del servidor.
+        dialogEliminar.close();
+        await cargarInventario();
+        alert("No se pudo guardar el inventario.");
+        console.error(error);
+    } finally {
+        // Se habilitan nuevamente los botones
+        botonEliminar.disabled = false;
+        botonCancelarEliminar.disabled = false;
+    }
+});
+// Se evita cerrar el formulario con durante el guardado.
+dialogEliminar.addEventListener("cancel", (event) => {
+    if (botonCancelarEliminar.disabled) {
         event.preventDefault();
     }
 });

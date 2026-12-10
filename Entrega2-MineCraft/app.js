@@ -58,12 +58,12 @@ Se guarda el inventario en un archivo temporal y posteriormente
 se sustituye el archivo JSON original.
  */
 async function guardarInventario(datosInventario) {
-    await writeFile(
+    await writeFile( //escribe los datos en el archivo temporal
         RUTA_TEMPORAL,
-        JSON.stringify(datosInventario, null, 2),
+        JSON.stringify(datosInventario, null, 2),//convierte matriz  a texto json
         "utf-8"
     );
-    await rename(RUTA_TEMPORAL, RUTA_INVENTARIO);
+    await rename(RUTA_TEMPORAL, RUTA_INVENTARIO);//sustituye original por el tempora
 }
 
 // Se comprueba si el archivo JSON contiene únicamente un objeto vacío.
@@ -93,11 +93,7 @@ const RECURSOS = {
     "/": ["index.html", "text/html"],
     "/index.html": ["index.html", "text/html"],
     "/CSS/style.css": ["CSS/style.css", "text/css"],
-    "/JS/script.js": ["JS/script.js", "text/javascript"],
-    "/JS/obtenerObjMaxCant2.js": [
-        "JS/obtenerObjMaxCant2.js",
-        "text/javascript"
-    ]
+    "/JS/script.js": ["JS/script.js", "text/javascript"]
 };
 
 /*
