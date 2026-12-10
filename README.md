@@ -35,7 +35,6 @@ YRMProyectoDWEC/
 |---|---|
 | Entrega1-MineCraft | Primera práctica del inventario de Minecraft mediante JavaScript. |
 | Entrega2-MineCraft | Segunda práctica del inventario de Minecraft con DOM, Node.js y persistencia de datos en JSON. |
-| Examen1_YolandaRodriguezMoreno | Ejercicios correspondientes al primer examen del módulo. |
 | UT01 | Ejercicios de la unidad de trabajo 1. |
 | UT03 | Ejercicios de la unidad de trabajo 3. |
 | UT03-4-JSON | Ejercicios relacionados con el tratamiento de datos en formato JSON. |
