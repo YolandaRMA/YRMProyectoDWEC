@@ -22,7 +22,6 @@ YRMProyectoDWEC/
 │   ├── app.js
 │   ├── inventario.json
 │   └── package.json
-├── Examen1_YolandaRodriguezMoreno/
 ├── UT01/
 ├── UT03/
 ├── UT03-4-JSON/
