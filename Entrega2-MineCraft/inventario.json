@@ -32,7 +32,7 @@
     {
       "nombre": "Manzana",
       "descripcion": "Alimento",
-      "cantidad": 10,
+      "cantidad": 9,
       "maxStack": 64
     },
     null,
