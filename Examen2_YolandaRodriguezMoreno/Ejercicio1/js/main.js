@@ -18,7 +18,18 @@ console.log(STRONGS_ART_DOM.textContent="cancelada");
 
 
 
-function clasificarSesiones() {        }
+function clasificarSesiones() {
+    const sesionesPrograma=document.querySelectorAll("#programa .sesion");
+
+    for (let index = 0; index < sesionesPrograma.length; index++) {
+        const sesion = sesionesPrograma[index];
+        const plazas=Number(sesionesPrograma.querySelector(".plazas").textContent);
+        const estado=sesionesPrograma.querySelector(".estado");
+
+        if(sesion.classList.contains("cancelada"))
+            estado.textContent="Cancelada";
+    }
+      }
   
 
 // 1.2 · 0,5 pt
