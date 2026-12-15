@@ -37,7 +37,7 @@ function clasificarSesiones() {
 // disponibles, en #llenas el de completas y en #bajas el de canceladas. Cuenta sesiones
 // por su clase, no sumes las plazas.
 function actualizarResumen() {
-    // Completa esta función.
+    
 }
 
 // 1.3 · 0,75 pt
@@ -55,7 +55,7 @@ function moverCanceladas() {
 // no hay disponibles, escribe «Sin plazas» y añade a la sala la clase cerrada. Si la
 // destacada tiene un hermano anterior, añade a ese hermano la clase previa.
 function destacarPorSala() {
-    // Completa esta función.
+      
 }
 
 // 1.5 · 1 pt
