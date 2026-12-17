@@ -55,7 +55,7 @@ function moverCanceladas() {
 // no hay disponibles, escribe «Sin plazas» y añade a la sala la clase cerrada. Si la
 // destacada tiene un hermano anterior, añade a ese hermano la clase previa.
 function destacarPorSala() {
-      
+      const salas=DOM_PROGRAMA.querySelectorAll(".salas")
 }
 
 // 1.5 · 1 pt
