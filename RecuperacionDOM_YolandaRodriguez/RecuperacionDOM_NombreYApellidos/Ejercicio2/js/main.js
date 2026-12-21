@@ -3,23 +3,37 @@
 // inicio.js carga taquillas.json y llama a pintarTaquillas con el array.
 
 // 2.1 (1,5 pt)
-// Usa los datos del objeto recibido para crear un article.taquilla. Su id será el código
-// de la taquilla (por ejemplo, article#N02). Añade en este orden un img con el icono y
-// el tamaño como texto alternativo, un h3 con el código, un span.tamano con el tamaño y
-// un enlace «Ver medidas» que lleve a la dirección indicada en el objeto. Devuelve el
+// Usa los datos del objeto recibido para crear un article.taquilla. 
+// Su id será el código
+// de la taquilla (por ejemplo, article#N02). 
+// Añade en este orden un img con el icono y
+// el tamaño como texto alternativo, un h3 con el código, 
+// un span.tamano con el tamaño y
+// un enlace «Ver medidas» que lleve a la dirección indicada en el objeto. 
+// Devuelve el
 // article sin insertarlo en la página.
 function crearArticle(taquilla) {
-    // Completa esta función.
+    const articleJ = document.createElement("article");
+    articleJ.classList.add("taquilla");
+    articleJ.dataset.id=taquilla.id;
+
+    const imgAñad=document.createElement("img");
+    imgAñad.setAttribute(taquilla.size,)
+    
+
 }
 
 // 2.2 (1,25 pt)
-// Consulta el número de maletas del objeto recibido. Añade al final del article un
-// p.estado y después un button. Si no hay maletas, añade al article la clase .libre,
-// escribe «Libre» en el p y crea el button.ocupar con el texto «Ocupar». Si hay alguna,
-// añade al article la clase .ocupada, muestra en el p la cantidad real (por ejemplo,
+// Consulta el número de maletas del objeto recibido. 
+// Añade al final del article un
+// p.estado y después un button. Si no hay maletas, 
+// añade al article la clase .libre,
+// Si hay alguna,
+// añade al article la clase .ocupada, muestra en el p la cantidad 
+// real (por ejemplo,
 // «Maletas: 2») y crea el button.liberar con el texto «Liberar».
 function completarArticle(article, taquilla) {
-    // Completa esta función.
+    
 }
 
 // 2.3 (1 pt)
