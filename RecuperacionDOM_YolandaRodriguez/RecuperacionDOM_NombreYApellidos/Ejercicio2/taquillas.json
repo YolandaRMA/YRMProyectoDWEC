@@ -1,0 +1,74 @@
+[
+    {
+        "code": "N01",
+        "zone": "norte",
+        "size": "Pequeña",
+        "icon": "img/t0.svg",
+        "url": "medidas.html#t0",
+        "bagCount": 0
+    },
+    {
+        "code": "S01",
+        "zone": "sur",
+        "size": "Mediana",
+        "icon": "img/t1.svg",
+        "url": "medidas.html#t1",
+        "bagCount": 1
+    },
+    {
+        "code": "E01",
+        "zone": "este",
+        "size": "Grande",
+        "icon": "img/t2.svg",
+        "url": "medidas.html#t2",
+        "bagCount": 0
+    },
+    {
+        "code": "O01",
+        "zone": "oeste",
+        "size": "Pequeña",
+        "icon": "img/t0.svg",
+        "url": "medidas.html#t0",
+        "bagCount": 0
+    },
+    {
+        "code": "N02",
+        "zone": "norte",
+        "size": "Grande",
+        "icon": "img/t2.svg",
+        "url": "medidas.html#t2",
+        "bagCount": 2
+    },
+    {
+        "code": "S02",
+        "zone": "sur",
+        "size": "Pequeña",
+        "icon": "img/t0.svg",
+        "url": "medidas.html#t0",
+        "bagCount": 1
+    },
+    {
+        "code": "N03",
+        "zone": "norte",
+        "size": "Mediana",
+        "icon": "img/t1.svg",
+        "url": "medidas.html#t1",
+        "bagCount": 0
+    },
+    {
+        "code": "E02",
+        "zone": "este",
+        "size": "Mediana",
+        "icon": "img/t1.svg",
+        "url": "medidas.html#t1",
+        "bagCount": 1
+    },
+    {
+        "code": "O02",
+        "zone": "oeste",
+        "size": "Grande",
+        "icon": "img/t2.svg",
+        "url": "medidas.html#t2",
+        "bagCount": 0
+    }
+]

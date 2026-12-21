@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>01 · El estado de los talleres | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>01 · El estado de los talleres</h1>
+            </header>
+            <p>Solución de <code>clasificarTalleres()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Recorre los elementos <code>article.sesion</code> de <code>#programa</code>. Si un
+                    <code>article</code> tiene la clase <code>.cancelada</code>, escribe «Cancelada» en
+                    su <code>span.estado</code> y no le añadas otra clase.
+                </li>
+                <li>
+                    Para el resto, lee el número de <code>b.plazas</code>. Con cero, añade al
+                    <code>article</code> la clase <code>.completa</code> y escribe «Completa» en
+                    <code>span.estado</code>. Con más de cero, añade la clase <code>.disponible</code> y
+                    escribe «Disponible». Conserva las demás clases y el contenido de cada
+                    <code>article</code>.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    De arriba abajo deben aparecer Disponible, Completa, Cancelada y Disponible. Cambia
+                    las plazas de Paisaje a 2 en el HTML y recarga. Debe pasar a Disponible.
+                </p>
+            </details>
+            <div id="programa">
+                <section class="sala">
+                    <h2>Sala Prisma</h2>
+                    <div class="sesiones">
+                        <article class="sesion">
+                            <time>09:00</time>
+                            <h3>Retrato</h3>
+                            <span>
+                                Plazas libres
+                                <b class="plazas">3</b>
+                            </span>
+                            <span class="estado">Pendiente</span>
+                        </article>
+                        <article class="sesion">
+                            <time>10:00</time>
+                            <h3>Paisaje</h3>
+                            <span>
+                                Plazas libres
+                                <b class="plazas">0</b>
+                            </span>
+                            <span class="estado">Pendiente</span>
+                        </article>
+                        <article class="sesion cancelada">
+                            <time>11:00</time>
+                            <h3>Macrofotografía</h3>
+                            <span>
+                                Plazas libres
+                                <b class="plazas">0</b>
+                            </span>
+                            <span class="estado">Pendiente</span>
+                        </article>
+                        <article class="sesion">
+                            <time>12:00</time>
+                            <h3>Fotografía urbana</h3>
+                            <span>
+                                Plazas libres
+                                <b class="plazas">12</b>
+                            </span>
+                            <span class="estado">Pendiente</span>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

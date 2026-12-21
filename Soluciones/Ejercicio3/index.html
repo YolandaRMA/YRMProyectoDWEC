@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>03 · Cambios en el programa | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>03 · Cambios en el programa</h1>
+            </header>
+            <p>Solución de <code>moverCanceladas()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Localiza los elementos <code>article.sesion</code> con la clase
+                    <code>.cancelada</code> dentro de <code>#programa</code>. Desde cada
+                    <code>article</code>, busca su antepasado <code>section.sala</code> y lee el texto
+                    del <code>h2</code>.
+                </li>
+                <li>
+                    Crea un <code>span</code> de clase <code>.origen</code> con ese texto y añádelo al
+                    final del <code>article</code>. Mueve el <code>article</code> original al final de
+                    <code>#cancelaciones</code>. Respeta el orden y evita duplicados si se vuelve a
+                    llamar a la función.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    En las salas quedan Guion y Créditos. En <code>#cancelaciones</code> aparecen Doblaje
+                    con Sala Azul y Montaje con Sala Verde. Ejecuta moverCanceladas() otra vez desde la
+                    consola. Deben quedar dos elementos <code>article</code>.
+                </p>
+            </details>
+            <div id="programa">
+                <section class="sala">
+                    <h2>Sala Azul</h2>
+                    <div class="sesiones">
+                        <article class="sesion">
+                            <time>09:00</time>
+                            <h3>Guion</h3>
+                        </article>
+                        <article class="sesion cancelada">
+                            <time>10:30</time>
+                            <h3>Doblaje</h3>
+                        </article>
+                    </div>
+                </section>
+                <section class="sala">
+                    <h2>Sala Verde</h2>
+                    <div class="sesiones">
+                        <article class="sesion cancelada">
+                            <time>11:00</time>
+                            <h3>Montaje</h3>
+                        </article>
+                        <article class="sesion">
+                            <time>12:00</time>
+                            <h3>Créditos</h3>
+                        </article>
+                    </div>
+                </section>
+            </div>
+            <section>
+                <h2>Cancelaciones</h2>
+                <div id="cancelaciones"></div>
+            </section>
+        </main>
+    </body>
+</html>

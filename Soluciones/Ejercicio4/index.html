@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>04 · La próxima sesión | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>04 · La próxima sesión</h1>
+            </header>
+            <p>Solución de <code>destacarSesiones()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    En cada <code>section.sala</code> busca el primer <code>article.sesion</code> con la
+                    clase <code>.disponible</code>. Añádele la clase <code>.destacada</code> y escribe en
+                    <code>p.proxima</code> la hora de <code>time</code> y el título de <code>h3</code>
+                    separados por « · ».
+                </li>
+                <li>
+                    Si ese <code>article</code> tiene un elemento hermano anterior, añádele la clase
+                    <code>.previa</code> a ese hermano. Si la sala carece de sesiones disponibles, añade
+                    la clase <code>.cerrada</code> al <code>section</code> y escribe «Sin plazas» en
+                    <code>p.proxima</code>.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    En Luna debe verse «10:00 · Foley» y Sonido debe tener el borde discontinuo. En Sol
+                    debe verse «09:30 · Iluminación» sin ningún <code>article</code> con la clase
+                    <code>.previa</code>. El <code>section</code> de Mar debe tener la clase
+                    <code>.cerrada</code> y mostrar el mensaje «Sin plazas».
+                </p>
+            </details>
+            <div id="programa">
+                <section class="sala">
+                    <h2>Sala Luna</h2>
+                    <p class="proxima">Por determinar</p>
+                    <div class="sesiones">
+                        <article class="sesion completa">
+                            <time>09:00</time>
+                            <h3>Sonido</h3>
+                        </article>
+                        <article class="sesion disponible">
+                            <time>10:00</time>
+                            <h3>Foley</h3>
+                        </article>
+                        <article class="sesion disponible">
+                            <time>11:00</time>
+                            <h3>Mezcla</h3>
+                        </article>
+                    </div>
+                </section>
+                <section class="sala">
+                    <h2>Sala Sol</h2>
+                    <p class="proxima">Por determinar</p>
+                    <div class="sesiones">
+                        <article class="sesion disponible">
+                            <time>09:30</time>
+                            <h3>Iluminación</h3>
+                        </article>
+                        <article class="sesion completa">
+                            <time>11:30</time>
+                            <h3>Sombras</h3>
+                        </article>
+                    </div>
+                </section>
+                <section class="sala">
+                    <h2>Sala Mar</h2>
+                    <p class="proxima">Por determinar</p>
+                    <div class="sesiones">
+                        <article class="sesion completa">
+                            <time>12:00</time>
+                            <h3>Color</h3>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

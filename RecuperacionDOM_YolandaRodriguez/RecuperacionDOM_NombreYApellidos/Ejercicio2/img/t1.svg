@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <title>Maleta de cabina</title>
+    <path d="M25 25V6H39V25" fill="none" stroke="#344959" stroke-width="3"/>
+    <path d="M24 6H40" stroke="#142f40" stroke-width="5" stroke-linecap="round"/>
+    <path d="M21 54V59M43 54V59" stroke="#142f40" stroke-width="6" stroke-linecap="round"/>
+    <rect x="15" y="21" width="34" height="35" rx="6" fill="#10998b" stroke="#064c4b" stroke-width="2.5"/>
+    <rect x="20" y="32" width="24" height="19" rx="4" fill="#00685f" stroke="#064c4b" stroke-width="1.5"/>
+    <path d="M21 37H43" stroke="#99f2df" stroke-width="2"/>
+    <path d="M38 37V42" stroke="#ffcd69" stroke-width="3"/>
+    <rect x="28" y="25" width="8" height="3" rx="1" fill="#dcfff6"/>
+</svg>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>17 · El selector de salas | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>17 · El selector de salas</h1>
+            </header>
+            <p>Solución de <code>cargarSalas(salas)</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Conserva la primera opción de <code>#salas</code> y elimina las demás. Recorre el
+                    array recibido en orden.
+                </li>
+                <li>
+                    Por cada sala con plazas mayores que cero, crea un <code>option</code> cuyo value sea
+                    la propiedad id del objeto sala y cuyo texto siga el modelo «Azul (4)». Evita
+                    duplicados al repetir la llamada.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    El desplegable debe mostrar Elige una sala, Azul (4) y Mar (2). Prueba
+                    cargarSalas([]) en la consola. Solo debe quedar la primera opción.
+                </p>
+            </details>
+            <section>
+                <h2>Reserva</h2>
+                <label>
+                    Sala
+                    <select id="salas">
+                        <option value="">Elige una sala</option>
+                        <option>Antigua</option>
+                    </select>
+                </label>
+            </section>
+        </main>
+    </body>
+</html>

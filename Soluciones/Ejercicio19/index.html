@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>19 · Orden de proyección | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>19 · Orden de proyección</h1>
+            </header>
+            <p>Solución de <code>ordenarCortos()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Ordena los <code>article</code> de <code>#cortos</code> de menor a mayor duración
+                    según data-minutos. Compara los minutos como números.
+                </li>
+                <li>
+                    Mueve los nodos originales dentro del mismo contenedor. En caso de empate, conserva
+                    el orden de aparición.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    El orden debe ser Luz, Río, Norte y Eco. Cambia data-minutos de Eco a 2 y recarga.
+                    Eco debe pasar al principio.
+                </p>
+            </details>
+            <section>
+                <h2>Cortometrajes</h2>
+                <div id="cortos">
+                    <article data-minutos="12">
+                        <h3>Norte</h3>
+                        12 min
+                    </article>
+                    <article data-minutos="3">
+                        <h3>Luz</h3>
+                        3 min
+                    </article>
+                    <article data-minutos="12">
+                        <h3>Eco</h3>
+                        12 min
+                    </article>
+                    <article data-minutos="8">
+                        <h3>Río</h3>
+                        8 min
+                    </article>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

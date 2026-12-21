@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1080px;
+    margin: auto;
+    padding: 24px;
+    background: #f3f6fa;
+    color: #172f49;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+header {
+    background: #123457;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+small {
+    color: #97e6dc;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+}
+
+h1, h2, h3, p {
+    margin: 4px 0;
+}
+
+a {
+    color: #07599a;
+}
+
+header span {
+    font-weight: bold;
+    color: #97e6dc;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+section {
+    padding: 16px;
+    background: #e0e9f2;
+    border-radius: 10px;
+}
+
+article {
+    background: white;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+}
+
+li {
+    padding: 3px;
+}
+
+img {
+    float: right;
+    width: 52px;
+}
+
+.tamano {
+    display: block;
+}
+
+.libre .estado {
+    color: #006657;
+}
+
+.ocupada .estado {
+    color: #983309;
+}
+
+.llena {
+    background: #fbe4d7;
+}
+
+dialog {
+    max-width: min(390px, 85vw);
+    padding: 24px;
+    color: #123457;
+    border: 0;
+    border-radius: 12px;
+}
+
+dialog::backdrop {
+    background: rgb(18 52 87 / 45%);
+}
+
+dialog select {
+    margin: 18px 0 20px 10px;
+    padding: 6px 12px;
+    font: inherit;
+}
+
+dialog form div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+dialog button[value="cancelar"] {
+    background: #e0e9f2;
+    color: #123457;
+}
+
+dialog button[value="confirmar"] {
+    background: #006657;
+}
+
+:target {
+    outline: 3px solid #186bad;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.ocupar {
+    background: #006657;
+}
+
+.liberar {
+    background: #963608;
+}
+
+button:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>13 · La lista de invitados | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>13 · La lista de invitados</h1>
+            </header>
+            <p>Solución de <code>agregarInvitado(evento)</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Cancela el envío del formulario con el evento recibido. Lee <code>#nombre</code> y
+                    elimina los espacios de los extremos.
+                </li>
+                <li>
+                    Si queda vacío, muestra «Escribe un nombre» en <code>#aviso</code> y no añadas nada.
+                    En otro caso, crea un <code>li</code> con el nombre como texto al final de
+                    <code>#invitados</code> y vacía tanto el campo como el aviso.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Envía solo espacios y luego « Eva ». Deben quedar Lola y Eva, el campo vacío y el
+                    aviso en blanco. La <code>p</code>ágina debe conservar los cambios al pulsar Intro.
+                </p>
+            </details>
+            <section>
+                <h2>Invitaciones</h2>
+                <form id="alta">
+                    <label>
+                        Nombre
+                        <input id="nombre" />
+                    </label>
+                    <button>Añadir</button>
+                </form>
+                <p id="aviso" role="status"></p>
+                <ul id="invitados">
+                    <li>Lola</li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>

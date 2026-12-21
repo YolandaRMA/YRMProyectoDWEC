@@ -1,0 +1,99 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1080px;
+    margin: auto;
+    padding: 24px;
+    background: #f3f6fa;
+    color: #172f49;
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+header {
+    background: #123457;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+small {
+    color: #97e6dc;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+}
+
+h1, h2, h3, p {
+    margin: 4px 0;
+}
+
+a {
+    color: #07599a;
+}
+
+header span {
+    font-weight: bold;
+    color: #97e6dc;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+section {
+    padding: 16px;
+    background: #e0e9f2;
+    border-radius: 10px;
+}
+
+article {
+    background: white;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+}
+
+li {
+    padding: 3px;
+}
+
+time {
+    float: right;
+    font-weight: bold;
+}
+
+.estado, .via {
+    display: block;
+}
+
+.puntual .estado {
+    color: #006657;
+}
+
+.atrasado .estado, .suprimido .estado {
+    color: #983309;
+}
+
+.sinPuntuales {
+    background: #fbe4d7;
+}
+
+.destacado {
+    border-color: #007564;
+    background: #edfff9;
+}
+
+.siguiente {
+    border-left: 6px solid #e5a42b;
+}
+
+#incidencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}

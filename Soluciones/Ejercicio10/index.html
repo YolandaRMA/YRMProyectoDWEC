@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>10 · Reparto de material | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>10 · Reparto de material</h1>
+            </header>
+            <p>Solución de <code>repartirMaterial()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Recorre los <code>article</code> de <code>#entrada</code>. Usa data-zona para buscar
+                    el destino correspondiente, por ejemplo, <code>#video</code> o <code>#audio</code>.
+                </li>
+                <li>
+                    Mueve cada <code>article</code> original al final del <code>div.lista</code> de su
+                    destino. Si el destino no existe, deja el <code>article</code> en
+                    <code>#entrada</code>. Conserva el orden y el material ya colocado.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Vídeo debe contener Monitor, Cámara y Trípode. Audio recibe Micrófono y en la entrada
+                    queda Foco.
+                </p>
+            </details>
+            <section>
+                <h2>Entrada</h2>
+                <div id="entrada">
+                    <article data-zona="video">Cámara</article>
+                    <article data-zona="almacen">Foco</article>
+                    <article data-zona="video">Trípode</article>
+                    <article data-zona="audio">Micrófono</article>
+                </div>
+            </section>
+            <section id="video">
+                <h2>Vídeo</h2>
+                <div class="lista"><article>Monitor</article></div>
+            </section>
+            <section id="audio">
+                <h2>Audio</h2>
+                <div class="lista"></div>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <title>Maleta grande</title>
+    <path d="M22 11V7Q22 4 25 4H39Q42 4 42 7V11M55 25H58V40H55" fill="none" stroke="#322450" stroke-width="4"/>
+    <path d="M16 54V59M48 54V59" stroke="#29263f" stroke-width="7" stroke-linecap="round"/>
+    <rect x="9" y="10" width="46" height="46" rx="8" fill="#8951bb" stroke="#432563" stroke-width="2.5"/>
+    <path d="M20 18V48M28 18V48M36 18V48M44 18V48" stroke="#60318f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M19 18V47M27 18V47M35 18V47M43 18V47" stroke="#c7a2eb" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M10 21Q8 10 20 11M44 11Q55 10 54 21M10 45Q9 56 20 55M44 55Q55 56 54 45" fill="#432563"/>
+    <path d="M39 10L45 18" stroke="#322450" stroke-width="2"/>
+    <path d="M45 15L51 18L46 31L37 27L42 16Z" fill="#ffca64" stroke="#553245" stroke-width="1.5"/>
+    <circle cx="45" cy="19" r="1.5" fill="#553245"/>
+</svg>

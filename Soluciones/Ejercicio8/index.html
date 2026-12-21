@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>08 · Limpieza de la cola | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>08 · Limpieza de la cola</h1>
+            </header>
+            <p>Solución de <code>limpiarCola()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Elimina de <code>#cola</code> los <code>li</code> con clase <code>.caducada</code>.
+                    Mantén el orden de los demás y conserva el historial.
+                </li>
+                <li>Escribe en <code>#pendientes</code> cuántos <code>li</code> quedan en la cola.</li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Quedan Cartel y Folleto, el contador vale 2 y Díptico sigue en el historial. Prueba a
+                    añadir la clase <code>.caducada</code> a todos los <code>li</code> de
+                    <code>#cola</code>.
+                </p>
+            </details>
+            <section>
+                <h2>Cola de impresión</h2>
+                <ol id="cola">
+                    <li>Cartel</li>
+                    <li class="caducada">Plano</li>
+                    <li class="caducada">Menú</li>
+                    <li>Folleto</li>
+                </ol>
+                Pendientes
+                <b id="pendientes">—</b>
+            </section>
+            <section>
+                <h2>Historial</h2>
+                <ul id="historial">
+                    <li class="caducada">Díptico</li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>

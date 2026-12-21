@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+body{margin:0 auto;padding:36px 5%;max-width:920px;background:#f4f6fb;color:#192744;font:17px/1.5 system-ui}
+header{border-top:5px solid #3353b6;padding-top:18px}
+small,.estado,.origen{font-weight:700;color:#354fa3}
+h1,h2,h3,p{margin:0 0 .55em}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin-top:8px}
+h2{font-size:21px} h3{font-size:17px;margin:0}
+section,details,nav a{display:block;background:white;padding:18px 22px;margin:16px 0;border-radius:12px;border:1px solid #dce1ed}
+article{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid #abb8d2;background:#f4f6fb;padding:12px;margin:8px 0}
+article h3{margin-right:auto}
+.disponible,.libre{border-color:#128063}
+.completa,.cancelada,.prestado{border-color:#bf532c}
+.completa .estado,.cancelada .estado{color:#993711}
+.destacada{background:#d6f5e8;border-color:#128063}
+.previa{border-left:4px dashed #3353b6}
+.cerrada{background:#ffebdf}
+code{font-size:.92em;color:#303f87;background:#e6eafb;padding:2px 4px;border-radius:4px}
+a,summary{color:#2446ad;font-weight:650;cursor:pointer}
+nav a{text-decoration:none}nav a:hover{border-color:#3353b6}
+nav span{display:block;color:#495879;font-weight:400}
+details p{margin:12px 0 0}
+li{margin:6px 0}
+#cancelaciones:empty:after{content:"Sin cancelaciones";color:#576789}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>14 · Asientos del pase | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>14 · Asientos del pase</h1>
+            </header>
+            <p>Solución de <code>seleccionarButaca(evento)</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    El evento llega desde <code>#patio</code>. Busca el <code>button.butaca</code>
+                    pulsado, aunque se haga clic en el <code>span</code> interior. Ignora los clics fuera
+                    de los botones y las butacas con clase <code>.ocupada</code>.
+                </li>
+                <li>
+                    Alterna la clase <code>.elegida</code> en ese <code>button</code> y escribe en
+                    <code>#cantidad</code> el total de elementos <code>button.elegida</code>.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Pulsa A1, A2 y A3. Solo A1 y A3 deben quedar marcadas y el contador debe indicar 2.
+                    Vuelve a pulsar A1 para dejar solo A3.
+                </p>
+            </details>
+            <section>
+                <h2>Patio de butacas</h2>
+                <div id="patio">
+                    <button class="butaca"><span>A1</span></button>
+                    <button class="butaca ocupada">
+                        <span>A2</span>
+                        · Ocupada
+                    </button>
+                    <button class="butaca"><span>A3</span></button>
+                    <button class="butaca"><span>A4</span></button>
+                </div>
+                <p>
+                    Seleccionadas
+                    <b id="cantidad">0</b>
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

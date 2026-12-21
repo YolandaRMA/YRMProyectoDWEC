@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>02 · El inventario del estudio | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>02 · El inventario del estudio</h1>
+            </header>
+            <p>Solución de <code>contarEquipos()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Cuenta los elementos <code>article.equipo</code> que hay dentro de
+                    <code>#inventario</code>. Cada <code>article</code> representa un equipo y tiene la
+                    clase <code>.libre</code> o <code>.prestado</code>.
+                </li>
+                <li>
+                    Escribe el total en <code>#total</code>, la cantidad de equipos libres en
+                    <code>#libres</code> y la de prestados en <code>#prestados</code>. Excluye el
+                    material de reparación. Conserva los textos del resumen.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    El resumen debe indicar 5 equipos, 3 libres y 2 prestados. Si quitas el
+                    <code>article</code> del foco del HTML y recargas, deben quedar 4, 3 y 1.
+                </p>
+            </details>
+            <section>
+                <h2>Resumen del inventario</h2>
+                Total
+                <b id="total">—</b>
+                · Libres
+                <b id="libres">—</b>
+                · Prestados
+                <b id="prestados">—</b>
+            </section>
+            <section id="inventario">
+                <h2>Equipos del estudio</h2>
+                <article class="equipo libre">Cámara · Libre</article>
+                <article class="equipo prestado">Foco · Prestado</article>
+                <article class="equipo libre">Trípode · Libre</article>
+                <article class="equipo libre">Micrófono · Libre</article>
+                <article class="equipo prestado">Grabadora · Prestado</article>
+            </section>
+            <section>
+                <h2>En reparación</h2>
+                <article class="equipo">Monitor</article>
+            </section>
+        </main>
+    </body>
+</html>

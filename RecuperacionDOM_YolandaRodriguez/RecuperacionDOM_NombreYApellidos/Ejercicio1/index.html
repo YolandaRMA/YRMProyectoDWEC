@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Salidas por vía</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <header>
+            <small>DWEC / DOM / EJERCICIO 1</small>
+            <h1>Salidas por vía</h1>
+            <p>
+                Total <span id="total">—</span> ·
+                Puntuales <span id="puntuales">—</span> ·
+                Atrasados <span id="atrasados">—</span> ·
+                Suprimidos <span id="suprimidos">—</span>
+            </p>
+        </header>
+
+        <main id="salidas">
+            <section>
+                <h2>Vía 1</h2>
+                <p class="aviso">—</p>
+                <div class="trenes">
+                    <article>
+                        <time>08:15</time>
+                        <h3>Madrid</h3>
+                        <p>Retraso de <span class="minutos">0</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article class="suprimido">
+                        <time>09:00</time>
+                        <h3>Oviedo</h3>
+                        <p>Retraso de <span class="minutos">20</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article>
+                        <time>09:20</time>
+                        <h3>León</h3>
+                        <p>Retraso de <span class="minutos">5</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article>
+                        <time>09:45</time>
+                        <h3>Burgos</h3>
+                        <p>Retraso de <span class="minutos">10</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Vía 2</h2>
+                <p class="aviso">—</p>
+                <div class="trenes">
+                    <article>
+                        <time>08:30</time>
+                        <h3>Bilbao</h3>
+                        <p>Retraso de <span class="minutos">15</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article class="suprimido">
+                        <time>09:10</time>
+                        <h3>Vigo</h3>
+                        <p>Retraso de <span class="minutos">0</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article>
+                        <time>10:20</time>
+                        <h3>Lugo</h3>
+                        <p>Retraso de <span class="minutos">30</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Vía 3</h2>
+                <p class="aviso">—</p>
+                <div class="trenes">
+                    <article>
+                        <time>08:40</time>
+                        <h3>Zamora</h3>
+                        <p>Retraso de <span class="minutos">12</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article>
+                        <time>09:15</time>
+                        <h3>Ávila</h3>
+                        <p>Retraso de <span class="minutos">9</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                    <article>
+                        <time>10:00</time>
+                        <h3>Toledo</h3>
+                        <p>Retraso de <span class="minutos">0</span> min</p>
+                        <strong class="estado">—</strong>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <h2>Trenes con retraso</h2>
+        <ul id="retrasos">
+            <li>Pendiente de actualizar</li>
+        </ul>
+
+        <h2>Trenes suprimidos</h2>
+        <div id="incidencias"></div>
+    </body>
+</html>

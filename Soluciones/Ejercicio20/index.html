@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>20 · La guía del festival | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>20 · La guía del festival</h1>
+            </header>
+            <p>Solución de <code>crearGuia()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Vacía <code>#guia</code> y recorre los elementos <code>article.disponible</code> de
+                    <code>#programa</code> en orden. Obtén de cada <code>article</code> el nombre de la
+                    sala en el <code>h2</code> de <code>section.sala</code>, la hora en <code>time</code>
+                    y el título en <code>h3</code>.
+                </li>
+                <li>
+                    Crea un <code>li</code> por cada <code>article</code> con un enlace a su id (por
+                    ejemplo, <code>#s1</code>) y el formato «Sala Sur · 09:00 · Retrato». Si no hay
+                    disponibles, crea un único <code>li</code> sin enlace con «Sin sesiones disponibles».
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Los enlaces deben llevar a Retrato (<code>#s1</code>), Luz (<code>#s3</code>) y Color
+                    (<code>#s4</code>), en ese orden. En todos los elementos
+                    <code>article.disponible</code>, sustituye la clase <code>.disponible</code> por
+                    <code>.completa</code> y recarga para comprobar el caso sin plazas.
+                </p>
+            </details>
+            <div id="programa">
+                <section class="sala">
+                    <h2>Sala Sur</h2>
+                    <div class="sesiones">
+                        <article id="s1" class="sesion disponible">
+                            <time>09:00</time>
+                            <h3>Retrato</h3>
+                        </article>
+                        <article id="s2" class="sesion completa">
+                            <time>10:00</time>
+                            <h3>Paisaje</h3>
+                        </article>
+                    </div>
+                </section>
+                <section class="sala">
+                    <h2>Sala Norte</h2>
+                    <div class="sesiones">
+                        <article id="s3" class="sesion disponible">
+                            <time>11:00</time>
+                            <h3>Luz</h3>
+                        </article>
+                        <article id="s4" class="sesion disponible">
+                            <time>12:00</time>
+                            <h3>Color</h3>
+                        </article>
+                    </div>
+                </section>
+            </div>
+            <section>
+                <h2>Guía</h2>
+                <ul id="guia">
+                    <li>Pendiente</li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>

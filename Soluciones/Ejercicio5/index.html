@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>05 · El registro de préstamos | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>05 · El registro de préstamos</h1>
+            </header>
+            <p>Solución de <code>crearRegistro()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Vacía <code>#registro</code> y recorre los elementos
+                    <code>article.equipo.prestado</code> de <code>#equipos</code> en el orden del DOM.
+                </li>
+                <li>
+                    Por cada <code>article</code> crea un <code>li</code> con un enlace a ese
+                    <code>article</code>. Forma el texto con el <code>h3</code> y el <code>span</code> de
+                    clase <code>.persona</code> siguiendo el modelo «Cámara · Ana». Para la cámara, el
+                    atributo href debe valer «<code>#cam01</code>».
+                </li>
+                <li>
+                    Si no hay préstamos, añade un único <code>li</code> con el texto «Sin préstamos
+                    activos» y sin enlace.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Los enlaces «Cámara · Ana» y «Foco · Leo» deben apuntar a <code>#cam01</code> y
+                    <code>#foc03</code>. Vuelve a ejecutar crearRegistro() y comprueba que siguen siendo
+                    dos. Sustituye la clase <code>.prestado</code> por <code>.libre</code> en los dos
+                    elementos <code>article</code> prestados en el HTML y recarga para probar la lista
+                    vacía.
+                </p>
+            </details>
+            <section>
+                <h2>Préstamos activos</h2>
+                <ul id="registro">
+                    <li>Registro pendiente</li>
+                </ul>
+            </section>
+            <section id="equipos">
+                <h2>Material audiovisual</h2>
+                <article id="cam01" class="equipo prestado">
+                    <h3>Cámara</h3>
+                    <span class="persona">Ana</span>
+                </article>
+                <article id="mic02" class="equipo libre">
+                    <h3>Micrófono</h3>
+                    Libre
+                </article>
+                <article id="foc03" class="equipo prestado">
+                    <h3>Foco</h3>
+                    <span class="persona">Leo</span>
+                </article>
+            </section>
+        </main>
+    </body>
+</html>

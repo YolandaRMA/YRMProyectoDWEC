@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>12 · El buscador del estudio | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>12 · El buscador del estudio</h1>
+            </header>
+            <p>Solución de <code>filtrarMaterial()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Lee el valor de <code>#buscar</code> sin espacios en los extremos y sin distinguir
+                    mayúsculas de minúsculas.
+                </li>
+                <li>
+                    Oculta con hidden los <code>article</code> de <code>#material</code> cuyo
+                    <code>h3</code> no contenga el texto buscado. Vuelve a mostrar los que coincidan. Una
+                    <code>b</code>úsqueda vacía debe mostrarlos todos.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Escribe « FOCO » para ver dos elementos <code>article</code>, «xyz» para ocultarlos
+                    todos y borra la <code>b</code>úsqueda para recuperar los cuatro.
+                </p>
+            </details>
+            <section>
+                <h2>Material</h2>
+                <label>
+                    Buscar
+                    <input id="buscar" type="search" />
+                </label>
+                <div id="material">
+                    <article><h3>Foco LED</h3></article>
+                    <article><h3>Mesa de sonido</h3></article>
+                    <article><h3>Foco portátil</h3></article>
+                    <article><h3>Cámara</h3></article>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>15 · Antes de grabar | Repaso DOM</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <small>2.º DAW · DWEC · JAVASCRIPT Y DOM</small>
+                <h1>15 · Antes de grabar</h1>
+            </header>
+            <p>Solución de <code>revisarPreparativos()</code> en <code>js/main.js</code>.</p>
+            <ol>
+                <li>
+                    Cada vez que cambie una casilla de <code>#tareas</code>, cuenta las marcadas y el
+                    total. Escribe el resultado en <code>#avance</code> con el formato «2 de 3».
+                </li>
+                <li>
+                    Habilita <code>#grabar</code> solo cuando todas estén marcadas. Si se desmarca
+                    alguna, vuelve a deshabilitarlo.
+                </li>
+            </ol>
+            <details>
+                <summary>Comprueba el resultado</summary>
+                <p>
+                    Marca las tres casillas y desmarca una. El botón debe pasar de habilitado a
+                    deshabilitado y el texto de «3 de 3» a «2 de 3». El botón solo sirve como indicador.
+                </p>
+            </details>
+            <section>
+                <h2>Preparativos</h2>
+                <div id="tareas">
+                    <p>
+                        <label>
+                            <input type="checkbox" />
+                            Batería cargada
+                        </label>
+                    </p>
+                    <p>
+                        <label>
+                            <input type="checkbox" />
+                            Tarjeta insertada
+                        </label>
+                    </p>
+                    <p>
+                        <label>
+                            <input type="checkbox" />
+                            Sonido probado
+                        </label>
+                    </p>
+                </div>
+                <p id="avance">0 de 3</p>
+                <button disabled id="grabar">Grabar</button>
+            </section>
+        </main>
+    </body>
+</html>

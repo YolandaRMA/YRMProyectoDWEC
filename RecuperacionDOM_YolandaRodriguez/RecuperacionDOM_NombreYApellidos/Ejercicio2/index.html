@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Taquillas de la estación</title>
+        <link rel="stylesheet" href="style.css" />
+        <script defer src="js/main.js"></script>
+        <script defer src="js/inicio.js"></script>
+    </head>
+    <body>
+        <header>
+            <small>DWEC / DOM / EJERCICIO 2</small>
+            <h1>Taquillas de la estación</h1>
+            <p>
+                Total <span id="total">—</span> ·
+                Libres <span id="libres">—</span> ·
+                Ocupadas <span id="ocupadas">—</span>
+            </p>
+        </header>
+
+        <p id="aviso" role="alert"></p>
+
+        <main id="zonas">
+            <section id="norte">
+                <h2>Taquillero Norte</h2>
+                <p class="resumen">—</p>
+                <div class="lista"></div>
+            </section>
+
+            <section id="sur">
+                <h2>Taquillero Sur</h2>
+                <p class="resumen">—</p>
+                <div class="lista"></div>
+            </section>
+
+            <section id="este">
+                <h2>Taquillero Este</h2>
+                <p class="resumen">—</p>
+                <div class="lista"></div>
+            </section>
+
+            <section id="oeste">
+                <h2>Taquillero Oeste</h2>
+                <p class="resumen">—</p>
+                <div class="lista"></div>
+            </section>
+        </main>
+
+        <h2>Taquillas ocupadas</h2>
+        <ul id="ocupacion">
+            <li>Pendiente de actualizar</li>
+        </ul>
+
+        <!-- Formulario proporcionado. No hay que modificarlo. -->
+        <dialog id="ocupacionDialog" aria-labelledby="pregunta">
+            <form method="dialog">
+                <h2 id="pregunta">¿Cuántas maletas vas a guardar?</h2>
+                <p id="capacidad"></p>
+                <label for="cantidad">Número de maletas</label>
+                <select id="cantidad"></select>
+                <div>
+                    <button value="cancelar">Cancelar</button>
+                    <button value="confirmar">Ocupar</button>
+                </div>
+            </form>
+        </dialog>
+    </body>
+</html>
